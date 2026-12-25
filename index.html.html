@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Fluency Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0b16;
+    --sidebar: #10101e;
+    --card: #171729;
+    --card2: #202039;
+    --purple: #9b72f2;
+    --purple2: #7046d8;
+    --text: #f5f3ff;
+    --muted: #9996b1;
+    --border: #292943;
+    --green: #51d6a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 8px 10px 35px;
+    line-height: 1.5;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.nav-title {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 25px 10px 12px;
+}
+
+.nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    color: #aaa7bf;
+    padding: 13px 12px;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    text-align: left;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #29213e;
+    color: #c3a7ff;
+}
+
+.nav-btn.active {
+    border-left: 3px solid var(--purple);
+}
+
+.nav-icon {
+    font-size: 17px;
+    width: 22px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px 38px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.topbar h2 {
+    font-size: 20px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.profile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* BACK NAVIGATION */
+.navigation-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 14px;
+}
+.navigation-controls button {
+    background: var(--card2);
+    color: #d7c5ff;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.navigation-controls button:hover:not(:disabled) {
+    background: #30234d;
+}
+.navigation-controls button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* GENERAL */
+
+.section {
+    display: none;
+    animation: fade .3s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.heading {
+    margin-bottom: 24px;
+}
+
+.heading h1 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 21px;
+    border-radius: 14px;
+}
+
+.stat {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 13px 0 6px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.purple { color: var(--purple); }
+.green { color: var(--green); }
+
+.icon-box {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #30234d;
+    font-size: 20px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #a17af5, #7549da);
+    color: white;
+    padding: 12px 19px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #7549da55;
+}
+
+.secondary-btn {
+    background: var(--card2);
+    color: #d7c5ff;
+    padding: 11px 17px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.action-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 17px;
+}
+
+.banner {
+    background: linear-gradient(115deg, #342050, #201d3e);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    border: 1px solid #514078;
+}
+
+.banner h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    color: #c5b9dc;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+/* INPUTS */
+
+.field {
+    width: 100%;
+    background: #10101e;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+    outline: none;
+    font-size: 13px;
+    margin: 10px 0 16px;
+}
+
+.field:focus {
+    border-color: var(--purple);
+}
+
+textarea.field {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+label {
+    font-size: 12px;
+    color: #c8c3db;
+}
+
+.result {
+    background: #10101e;
+    border-left: 3px solid var(--purple);
+    border-radius: 7px;
+    padding: 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.success {
+    border-left-color: var(--green);
+}
+
+/* VERBS */
+
+.alphabet {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.letter {
+    background: var(--card2);
+    color: #c4b4e7;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.letter.active {
+    background: var(--purple2);
+    color: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--purple);
+    background: #202039;
+}
+
+td {
+    color: #d5d0e4;
+}
+
+tr:hover td {
+    background: #202039;
+}
+
+.learned {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #303049;
+    border-radius: 20px;
+    margin: 13px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #9b72f2, #c09cff);
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.letter-section {
+    margin-top: 18px;
+    font-size: 15px;
+    color: var(--purple);
+}
+
+.mobile-menu {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .sidebar {
+        transform: translateX(-100%);
+        z-index: 100;
+        transition: .3s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .mobile-menu {
+        display: block;
+        background: var(--card);
+        color: white;
+        padding: 9px 13px;
+        border-radius: 8px;
+        margin-right: 10px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 22px;
+    }
+
+    .banner h2 {
+        font-size: 20px;
+    }
+
+    .topbar h2 {
+        font-size: 16px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        ENGLISH<span>STUDIO.</span>
+        <small>FLUENCY DEVELOPMENT</small>
+    </div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <button class="nav-btn active" onclick="navigateTo('dashboard')">
+        <span class="nav-icon">▦</span> Dashboard
+    </button>
+
+    <button class="nav-btn" onclick="navigateTo('speaking')">
+        <span class="nav-icon">🎙</span> Speaking Practice
+    </button>
+
+    <button class="nav-btn" onclick="navigateTo('conversation')">
+        <span class="nav-icon">💬</span> Conversations
+    </button>
+
+    <button class="nav-btn" onclick="navigateTo('pronunciation')">
+        <span class="nav-icon">🔊</span> Pronunciation
+    </button>
+
+    <div class="nav-title">VOCABULARY</div>
+
+    <button class="nav-btn" onclick="navigateTo('verbs')">
+        <span class="nav-icon">📖</span> A–Z Verb Dictionary
+    </button>
+
+    <button class="nav-btn" onclick="navigateTo('daily')">
+        <span class="nav-icon">📅</span> Daily 10 Verbs
+    </button>
+
+    <div class="nav-title">LEARNING</div>
+
+    <button class="nav-btn" onclick="navigateTo('grammar')">
+        <span class="nav-icon">✍</span> Grammar Practice
+    </button>
+
+    <button class="nav-btn" onclick="navigateTo('reading')">
+        <span class="nav-icon">📚</span> Reading Practice
+    </button>
+
+    <button class="nav-btn" onclick="navigateTo('progress')">
+        <span class="nav-icon">📊</span> My Progress
+    </button>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;">
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+        <div>
+            <h2>English Fluency Studio</h2>
+            <p id="todayDate"></p>
+        </div>
+        <div class="navigation-controls">
+            <button id="backBtn" onclick="goBack()" disabled>← Back</button>
+        </div>
+    </div>
+    <div class="profile">👩 My Learning Space</div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="section active" id="dashboard">
+
+    <div class="banner">
+        <h2>Speak English with Confidence.</h2>
+        <p>
+            Improve your communication, develop natural responses,
+            strengthen your vocabulary and become a confident English speaker.
+            Practice a little every day.
+        </p>
+        <div class="action-row">
+            <button class="primary-btn" onclick="goTo('speaking')">
+                Start Speaking →
+            </button>
+            <button class="secondary-btn" onclick="goTo('daily')">
+                Today's 10 Verbs
+            </button>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon-box">📖</div>
+            <div class="stat" id="verbCount">0</div>
+            <div class="muted">Verbs learned</div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box">🎙</div>
+            <div class="stat" id="practiceCount">0</div>
+            <div class="muted">Practice sessions</div>
+        </div>
+
+        <div class="card">
+            <div class="icon-box">🔥</div>
+            <div class="stat" id="dayCount">1</div>
+            <div class="muted">Current practice day</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h3>Today's Learning Goals</h3>
+        <p class="muted" style="margin-top:8px">
+            Complete these activities to improve your English.
+        </p>
+
+        <div style="margin-top:22px">
+            <p class="muted">Learn 10 verbs</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="verbProgress" style="width:0%"></div>
+            </div>
+
+            <p class="muted">Complete speaking practice</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="speakProgress" style="width:0%"></div>
+            </div>
+
+            <p class="muted">Read a pronunciation paragraph</p>
+            <div class="progress-track">
+                <div class="progress-fill" id="readProgress" style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+
+        <div class="card">
+            <h3>Speaking Practice</h3>
+            <p class="muted">Express your thoughts in natural English.</p>
+            <button class="primary-btn" onclick="goTo('speaking')">Practice now</button>
+        </div>
+
+        <div class="card">
+            <h3>Pronunciation</h3>
+            <p class="muted">Read difficult paragraphs aloud.</p>
+            <button class="primary-btn" onclick="goTo('pronunciation')">Start reading</button>
+        </div>
+
+        <div class="card">
+            <h3>Verb Dictionary</h3>
+            <p class="muted">Discover commonly used English verbs.</p>
+            <button class="primary-btn" onclick="goTo('verbs')">Explore verbs</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SPEAKING -->
+
+<section class="section" id="speaking">
+
+    <div class="heading">
+        <h1>Speaking Practice 🎙</h1>
+        <p>Learn to express your thoughts without hesitation.</p>
+    </div>
+
+    <div class="card">
+        <span class="purple">DAILY SPEAKING CHALLENGE</span>
+        <h2 id="speakingQuestion" style="margin:17px 0">
+            Tell me about yourself.
+        </h2>
+
+        <p class="muted">
+            Think about the question and answer naturally in English.
+            Try to speak for at least 30 seconds.
+        </p>
+
+        <textarea class="field" id="speakingAnswer"
+        placeholder="Type your answer here..."></textarea>
+
+        <div class="action-row">
+            <button class="primary-btn" onclick="startSpeech('speakingAnswer')">
+                🎙 Speak using microphone
+            </button>
+
+            <button class="secondary-btn" onclick="checkSpeaking()">
+                Check my answer
+            </button>
+
+            <button class="secondary-btn" onclick="nextQuestion()">
+                Next question →
+            </button>
+        </div>
+
+        <div id="speakingResult"></div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+        <h3>Tips for natural speaking</h3>
+        <br>
+        <p class="muted">
+            1. Avoid translating every sentence from Telugu.</p><br>
+        <p class="muted">
+            2. Think about the meaning before choosing words.</p><br>
+        <p class="muted">
+            3. Use complete sentences.</p><br>
+        <p class="muted">
+            4. Don't stop speaking just because you make a mistake.</p><br>
+        <p class="muted">
+            5. Practise explaining your thoughts in your own words.</p>
+    </div>
+
+</section>
+
+<!-- CONVERSATION -->
+
+<section class="section" id="conversation">
+
+    <div class="heading">
+        <h1>Real-Life Conversations 💬</h1>
+        <p>Practise replying naturally in different situations.</p>
+    </div>
+
+    <div class="card">
+
+        <label>Select a situation</label>
+
+        <select class="field" id="situation" onchange="changeSituation()">
+            <option value="friends">Talking with friends</option>
+            <option value="office">Workplace conversation</option>
+            <option value="interview">Job interview</option>
+            <option value="shopping">Shopping</option>
+            <option value="phone">Phone conversation</option>
+            <option value="relationship">Personal conversation</option>
+        </select>
+
+        <div class="result" id="conversationQuestion">
+            Your friend asks: "How was your day?"
+        </div>
+
+        <textarea class="field" id="conversationAnswer"
+        placeholder="Write your natural reply here..."></textarea>
+
+        <div class="action-row">
+            <button class="primary-btn" onclick="startSpeech('conversationAnswer')">
+                🎙 Speak reply
+            </button>
+
+            <button class="secondary-btn" onclick="showConversationHelp()">
+                Show example reply
+            </button>
+
+            <button class="secondary-btn" onclick="nextConversation()">
+                Next situation
+            </button>
+        </div>
+
+        <div id="conversationResult"></div>
+    </div>
+
+</section>
+
+<!-- PRONUNCIATION -->
+
+<section class="section" id="pronunciation">
+
+    <div class="heading">
+        <h1>Pronunciation & Fluency 🔊</h1>
+        <p>Improve clarity, pronunciation, speaking speed and confidence.</p>
+    </div>
+
+    <div class="card">
+
+        <label>Choose difficulty</label>
+
+        <select class="field" id="difficulty" onchange="loadParagraph()">
+            <option value="beginner">Intermediate</option>
+            <option value="advanced">Advanced</option>
+            <option value="challenge">Expert – Difficult pronunciation</option>
+        </select>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="purple" id="paragraphLevel">INTERMEDIATE</span>
+            <span class="muted" id="paragraphNumber">Paragraph 1</span>
+        </div>
+
+        <h2 id="paragraphTitle" style="margin:15px 0">The Power of Confidence</h2>
+
+        <div class="result" id="paragraphText" style="font-size:15px">
+        </div>
+
+        <div class="action-row">
+            <button class="primary-btn" onclick="speakParagraph()">
+                🔊 Listen
+            </button>
+            <button class="secondary-btn" onclick="stopAudio()">
+                ⏹ Stop Audio
+            </button>
+
+            <button class="secondary-btn" onclick="startSpeech('dummy')">
+                🎙 Read aloud
+            </button>
+
+            <button class="secondary-btn" onclick="nextParagraph()">
+                Next paragraph →
+            </button>
+        </div>
+
+        <div class="card" style="margin-top:20px;background:#10101e">
+            <h3>Practice tips</h3>
+            <p class="muted" style="margin-top:10px">
+                Read slowly first. Pay attention to difficult words.
+                Repeat the paragraph until you can read it comfortably.
+                Gradually increase your speaking speed without losing clarity.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VERB DICTIONARY -->
+
+<section class="section" id="verbs">
+
+    <div class="heading">
+        <h1>A–Z Verb Dictionary 📖</h1>
+        <p>Explore commonly used English verbs and learn their three forms with Telugu meanings.</p>
+    </div>
+
+    <div class="card">
+
+        <input class="field" id="verbSearch"
+        placeholder="Search any verb..."
+        oninput="renderVerbs()">
+
+        <div class="alphabet" id="alphabet"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>V1</th>
+                        <th>V2</th>
+                        <th>V3</th>
+                        <th>Telugu Meaning</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="verbTable"></tbody>
+            </table>
+        </div>
+
+        <p class="muted" id="verbTotal" style="margin-top:15px"></p>
+    </div>
+
+</section>
+
+<!-- DAILY 10 VERBS -->
+
+<section class="section" id="daily">
+
+    <div class="heading">
+        <h1>Daily 10 Verbs 📅</h1>
+        <p>Learn ten useful verbs every day and revise them regularly.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="purple">TODAY'S VOCABULARY CHALLENGE</div>
+
+        <h2 style="margin:12px 0">10 Verbs. Every Day.</h2>
+
+        <p class="muted">
+            Learn the three forms, understand the Telugu meanings
+            and practise making your own sentences.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>V1</th>
+                        <th>V2</th>
+                        <th>V3</th>
+                        <th>Telugu Meaning</th>
+                        <th>Learned</th>
+                    </tr>
+                </thead>
+                <tbody id="dailyTable"></tbody>
+            </table>
+        </div>
+
+        <div class="action-row">
+            <button class="primary-btn" onclick="dailyQuiz()">
+                Take Daily Quiz
+            </button>
+            <button class="secondary-btn" onclick="resetDaily()">
+                Reset today's checklist
+            </button>
+        </div>
+
+        <div id="dailyResult"></div>
+
+    </div>
+
+</section>
+
+<!-- GRAMMAR -->
+
+<section class="section" id="grammar">
+
+    <div class="heading">
+        <h1>Grammar & Sentence Formation ✍</h1>
+        <p>Understand grammar through practical examples.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Present Tense</h3>
+            <p class="muted">I go to work every day.</p>
+        </div>
+
+        <div class="card">
+            <h3>Past Tense</h3>
+            <p class="muted">I went to work yesterday.</p>
+        </div>
+
+        <div class="card">
+            <h3>Future Tense</h3>
+            <p class="muted">I will go to work tomorrow.</p>
+        </div>
+
+        <div class="card">
+            <h3>Present Continuous</h3>
+            <p class="muted">I am learning English.</p>
+        </div>
+
+        <div class="card">
+            <h3>Present Perfect</h3>
+            <p class="muted">I have completed my work.</p>
+        </div>
+
+        <div class="card">
+            <h3>Past Continuous</h3>
+            <p class="muted">I was watching television.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Build Your Own Sentence</h3>
+
+        <p class="muted" style="margin-top:10px">
+            Write a sentence and check some basic grammar patterns.
+        </p>
+
+        <textarea class="field" id="grammarInput"
+        placeholder="Write your English sentence..."></textarea>
+
+        <button class="primary-btn" onclick="checkGrammar()">
+            Check Sentence
+        </button>
+
+        <div id="grammarResult"></div>
+    </div>
+
+</section>
+
+<!-- READING -->
+
+<section class="section" id="reading">
+
+    <div class="heading">
+        <h1>Reading & Listening 📚</h1>
+        <p>Read short articles and develop comprehension skills.</p>
+    </div>
+
+    <div class="card">
+        <span class="purple">DAILY READING</span>
+
+        <h2 style="margin:15px 0">Small Steps, Big Changes</h2>
+
+        <p class="muted" style="font-size:14px;line-height:2">
+            Learning a new skill requires patience and consistency.
+            Many people expect immediate results, but real improvement
+            takes time. Every day gives us an opportunity to learn
+            something new.
+
+            <br><br>
+
+            When we practise regularly, small improvements become
+            significant achievements. We should not be afraid of
+            making mistakes because mistakes are an important part
+            of learning.
+
+            <br><br>
+
+            Confidence grows when we continue practising even when
+            things seem difficult. Instead of comparing ourselves
+            with others, we should focus on our own progress.
+        </p>
+
+        <div class="action-row">
+            <button class="primary-btn" onclick="readArticle()">
+                🔊 Listen to Article
+            </button>
+            <button class="secondary-btn" onclick="stopAudio()">
+                ⏹ Stop Audio
+            </button>
+            <button class="secondary-btn" onclick="readingQuiz()">
+                Test Understanding
+            </button>
+        </div>
+
+        <div id="readingResult"></div>
+    </div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<section class="section" id="progress">
+
+    <div class="heading">
+        <h1>My Learning Progress 📊</h1>
+        <p>Review your learning activities and achievements.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Learned Verbs</h3>
+            <div class="stat" id="progressVerbs">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Practice Sessions</h3>
+            <div class="stat" id="progressSessions">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Reading Completed</h3>
+            <div class="stat" id="progressReading">0</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h3>Your Improvement Journey</h3>
+        <p class="muted" style="margin-top:10px">
+            Keep practising every day. Consistency is more important
+            than studying for many hours at once.
+        </p>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="overallProgress"></div>
+        </div>
+
+        <p id="progressMessage" class="muted"></p>
+
+        <button class="secondary-btn" style="margin-top:20px"
+        onclick="resetProgress()">
+            Reset all progress
+        </button>
+    </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+/* NAVIGATION WITH BACK HISTORY */
+
+let pageHistory = ['dashboard'];
+let historyIndex = 0;
+
+function showPage(page) {
+    const target = document.getElementById(page);
+    if (!target) return;
+
+    document.querySelectorAll('.section').forEach(section =>
+        section.classList.remove('active')
+    );
+    target.classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(button => {
+        button.classList.remove('active');
+        if (button.getAttribute('onclick')?.includes(`'${page}'`)) {
+            button.classList.add('active');
+        }
+    });
+
+    document.getElementById('sidebar').classList.remove('open');
+
+    if (page === 'verbs') renderVerbs();
+    if (page === 'daily') renderDaily();
+
+    updateDashboard();
+    updateBackButton();
+    window.scrollTo(0, 0);
+}
+
+function navigateTo(page) {
+    if (pageHistory[historyIndex] !== page) {
+        pageHistory = pageHistory.slice(0, historyIndex + 1);
+        pageHistory.push(page);
+        historyIndex = pageHistory.length - 1;
+    }
+    showPage(page);
+}
+
+function goTo(page) {
+    navigateTo(page);
+}
+
+function goBack() {
+    if (historyIndex > 0) {
+        historyIndex--;
+        showPage(pageHistory[historyIndex]);
+    }
+}
+
+function updateBackButton() {
+    const backButton = document.getElementById('backBtn');
+    if (backButton) backButton.disabled = historyIndex === 0;
+}
+
+function toggleMenu() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+document.getElementById('todayDate').textContent =
+new Date().toLocaleDateString('en-IN',{
+    weekday:'long',day:'numeric',month:'long',year:'numeric'
+});
+
+
+/* PROGRESS STORAGE */
+
+let learned = JSON.parse(localStorage.getItem('learnedVerbs')||'[]');
+let dailyDone = JSON.parse(localStorage.getItem('dailyDone')||'{}');
+
+let sessions = Number(localStorage.getItem('sessions')||0);
+let readings = Number(localStorage.getItem('readings')||0);
+
+function saveProgress() {
+    localStorage.setItem('learnedVerbs',JSON.stringify(learned));
+    localStorage.setItem('dailyDone',JSON.stringify(dailyDone));
+    localStorage.setItem('sessions',sessions);
+    localStorage.setItem('readings',readings);
+    updateDashboard();
+}
+
+function updateDashboard() {
+    document.getElementById('verbCount').textContent=learned.length;
+    document.getElementById('practiceCount').textContent=sessions;
+    document.getElementById('progressVerbs').textContent=learned.length;
+    document.getElementById('progressSessions').textContent=sessions;
+    document.getElementById('progressReading').textContent=readings;
+
+    let done=Object.values(dailyDone).filter(Boolean).length;
+
+    document.getElementById('verbProgress').style.width=(done*10)+'%';
+    document.getElementById('speakProgress').style.width=sessions>0?'100%':'0%';
+    document.getElementById('readProgress').style.width=readings>0?'100%':'0%';
+
+    document.getElementById('overallProgress').style.width=
+        Math.min(100,(learned.length+sessions+readings)*2)+'%';
+
+    document.getElementById('progressMessage').textContent=
+        learned.length+' verbs learned, '+sessions+
+        ' practice sessions and '+readings+' reading exercises completed.';
+
+    document.getElementById('dayCount').textContent=
+        Math.max(1,Number(localStorage.getItem('practiceDay')||1));
+}
+
+function resetProgress() {
+    if(!confirm('Are you sure you want to reset all progress?')) return;
+    localStorage.removeItem('learnedVerbs');
+    localStorage.removeItem('dailyDone');
+    localStorage.removeItem('sessions');
+    localStorage.removeItem('readings');
+    localStorage.removeItem('practiceDay');
+
+    learned=[];
+    dailyDone={};
+    sessions=0;
+    readings=0;
+    updateDashboard();
+    renderDaily();
+    renderVerbs();
+}
+
+
+/* VERB DATABASE */
+
+const verbs = [
+["Accept","Accepted","Accepted","అంగీకరించు"],
+["Achieve","Achieved","Achieved","సాధించు"],
+["Act","Acted","Acted","నటించు / చర్య తీసుకో"],
+["Add","Added","Added","కలుపు"],
+["Admit","Admitted","Admitted","ఒప్పుకో"],
+["Advise","Advised","Advised","సలహా ఇవ్వు"],
+["Agree","Agreed","Agreed","అంగీకరించు"],
+["Allow","Allowed","Allowed","అనుమతించు"],
+["Answer","Answered","Answered","సమాధానం ఇవ్వు"],
+["Appear","Appeared","Appeared","కనిపించు"],
+["Apply","Applied","Applied","దరఖాస్తు చేయు"],
+["Arrive","Arrived","Arrived","చేరుకో"],
+["Ask","Asked","Asked","అడుగు"],
+["Avoid","Avoided","Avoided","నివారించు"],
+["Bake","Baked","Baked","కాల్చు"],
+["Be","Was/Were","Been","ఉండు / అవ్వు"],
+["Beat","Beat","Beaten","కొట్టు / ఓడించు"],
+["Become","Became","Become","అవ్వు"],
+["Begin","Began","Begun","ప్రారంభించు"],
+["Believe","Believed","Believed","నమ్ము"],
+["Bend","Bent","Bent","వంచు"],
+["Bet","Bet","Bet","పందెం వేయు"],
+["Bite","Bit","Bitten","కొరుకు"],
+["Blow","Blew","Blown","ఊదు"],
+["Break","Broke","Broken","విరుగు"],
+["Bring","Brought","Brought","తీసుకురా"],
+["Build","Built","Built","నిర్మించు"],
+["Burn","Burnt","Burnt","కాల్చు"],
+["Buy","Bought","Bought","కొను"],
+["Call","Called","Called","పిలువు"],
+["Carry","Carried","Carried","మోసుకెళ్ళు"],
+["Catch","Caught","Caught","పట్టుకో"],
+["Change","Changed","Changed","మార్చు"],
+["Choose","Chose","Chosen","ఎంచుకో"],
+["Clean","Cleaned","Cleaned","శుభ్రం చేయు"],
+["Climb","Climbed","Climbed","ఎక్కు"],
+["Close","Closed","Closed","మూసివేయు"],
+["Come","Came","Come","రా"],
+["Complete","Completed","Completed","పూర్తి చేయు"],
+["Cook","Cooked","Cooked","వండుట"],
+["Cost","Cost","Cost","ధర కలిగి ఉండు"],
+["Create","Created","Created","సృష్టించు"],
+["Cry","Cried","Cried","ఏడువు"],
+["Cut","Cut","Cut","కత్తిరించు"],
+["Dance","Danced","Danced","నృత్యం చేయు"],
+["Decide","Decided","Decided","నిర్ణయించు"],
+["Deliver","Delivered","Delivered","అందించు"],
+["Describe","Described","Described","వివరించు"],
+["Die","Died","Died","చనిపోవు"],
+["Discover","Discovered","Discovered","కనుగొను"],
+["Do","Did","Done","చేయు"],
+["Draw","Drew","Drawn","గీయు"],
+["Dream","Dreamed","Dreamed","కలగను"],
+["Drink","Drank","Drunk","తాగు"],
+["Drive","Drove","Driven","వాహనం నడుపు"],
+["Eat","Ate","Eaten","తిను"],
+["Enjoy","Enjoyed","Enjoyed","ఆనందించు"],
+["Enter","Entered","Entered","ప్రవేశించు"],
+["Explain","Explained","Explained","వివరించు"],
+["Fall","Fell","Fallen","పడిపోవు"],
+["Feel","Felt","Felt","అనుభూతి చెందు"],
+["Fight","Fought","Fought","పోరాడు"],
+["Find","Found","Found","కనుగొను"],
+["Finish","Finished","Finished","ముగించు"],
+["Fly","Flew","Flown","ఎగురు"],
+["Follow","Followed","Followed","అనుసరించు"],
+["Forget","Forgot","Forgotten","మర్చిపోవు"],
+["Forgive","Forgave","Forgiven","క్షమించు"],
+["Get","Got","Got/Gotten","పొందు"],
+["Give","Gave","Given","ఇవ్వు"],
+["Go","Went","Gone","వెళ్ళు"],
+["Grow","Grew","Grown","పెరుగు"],
+["Guess","Guessed","Guessed","ఊహించు"],
+["Happen","Happened","Happened","జరుగు"],
+["Have","Had","Had","కలిగి ఉండు"],
+["Hear","Heard","Heard","విను"],
+["Help","Helped","Helped","సహాయం చేయు"],
+["Hide","Hid","Hidden","దాచు"],
+["Hold","Held","Held","పట్టుకో"],
+["Hope","Hoped","Hoped","ఆశించు"],
+["Hurt","Hurt","Hurt","గాయపరచు"],
+["Improve","Improved","Improved","మెరుగుపరచు"],
+["Include","Included","Included","చేర్చు"],
+["Invite","Invited","Invited","ఆహ్వానించు"],
+["Join","Joined","Joined","చేరండి"],
+["Jump","Jumped","Jumped","దూకు"],
+["Keep","Kept","Kept","ఉంచు"],
+["Know","Knew","Known","తెలుసుకో"],
+["Learn","Learned","Learned","నేర్చుకో"],
+["Leave","Left","Left","వెళ్ళిపోవు"],
+["Lend","Lent","Lent","అప్పుగా ఇవ్వు"],
+["Let","Let","Let","అనుమతించు"],
+["Lie","Lay","Lain","పడుకొని ఉండు"],
+["Like","Liked","Liked","ఇష్టపడు"],
+["Listen","Listened","Listened","విను"],
+["Live","Lived","Lived","నివసించు"],
+["Look","Looked","Looked","చూడు"],
+["Lose","Lost","Lost","కోల్పోవు"],
+["Love","Loved","Loved","ప్రేమించు"],
+["Make","Made","Made","తయారు చేయు"],
+["Mean","Meant","Meant","అర్థం కలిగి ఉండు"],
+["Meet","Met","Met","కలువు"],
+["Move","Moved","Moved","కదులు"],
+["Need","Needed","Needed","అవసరం పడు"],
+["Notice","Noticed","Noticed","గమనించు"],
+["Offer","Offered","Offered","ఆఫర్ చేయు"],
+["Open","Opened","Opened","తెరువు"],
+["Order","Ordered","Ordered","ఆర్డర్ చేయు"],
+["Pay","Paid","Paid","చెల్లించు"],
+["Plan","Planned","Planned","ప్రణాళిక వేయు"],
+["Play","Played","Played","ఆడు"],
+["Prepare","Prepared","Prepared","సిద్ధం చేయు"],
+["Promise","Promised","Promised","వాగ్దానం చేయు"],
+["Protect","Protected","Protected","రక్షించు"],
+["Put","Put","Put","పెట్టు"],
+["Read","Read","Read","చదువు"],
+["Receive","Received","Received","స్వీకరించు"],
+["Remember","Remembered","Remembered","గుర్తుంచుకో"],
+["Repeat","Repeated","Repeated","మళ్ళీ చెప్పు"],
+["Reply","Replied","Replied","ప్రత్యుత్తరం ఇవ్వు"],
+["Run","Ran","Run","పరుగెత్తు"],
+["Say","Said","Said","చెప్పు"],
+["See","Saw","Seen","చూడు"],
+["Sell","Sold","Sold","అమ్ము"],
+["Send","Sent","Sent","పంపు"],
+["Set","Set","Set","అమర్చు"],
+["Show","Showed","Shown","చూపించు"],
+["Sing","Sang","Sung","పాడు"],
+["Sit","Sat","Sat","కూర్చో"],
+["Sleep","Slept","Slept","నిద్రపోవు"],
+["Speak","Spoke","Spoken","మాట్లాడు"],
+["Spend","Spent","Spent","ఖర్చు చేయు"],
+["Stand","Stood","Stood","నిలబడు"],
+["Start","Started","Started","ప్రారంభించు"],
+["Stop","Stopped","Stopped","ఆపు"],
+["Study","Studied","Studied","చదువు"],
+["Swim","Swam","Swum","ఈదు"],
+["Take","Took","Taken","తీసుకో"],
+["Talk","Talked","Talked","మాట్లాడు"],
+["Teach","Taught","Taught","బోధించు"],
+["Tell","Told","Told","చెప్పు"],
+["Think","Thought","Thought","ఆలోచించు"],
+["Throw","Threw","Thrown","విసురు"],
+["Understand","Understood","Understood","అర్థం చేసుకో"],
+["Use","Used","Used","ఉపయోగించు"],
+["Visit","Visited","Visited","సందర్శించు"],
+["Wait","Waited","Waited","వేచి ఉండు"],
+["Wake","Woke","Woken","మేలుకో"],
+["Walk","Walked","Walked","నడువు"],
+["Want","Wanted","Wanted","కోరుకో"],
+["Wear","Wore","Worn","ధరించు"],
+["Win","Won","Won","గెలువు"],
+["Work","Worked","Worked","పని చేయు"],
+["Write","Wrote","Written","వ్రాయి"]
+];
+
+
+/* A-Z DICTIONARY */
+
+let activeLetter='ALL';
+
+function createAlphabet() {
+    let letters=['ALL',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+
+    document.getElementById('alphabet').innerHTML=letters.map(letter=>
+        `<button class="letter ${activeLetter===letter?'active':''}"
+        onclick="filterLetter('${letter}')">${letter}</button>`
+    ).join('');
+}
+
+function filterLetter(letter) {
+    activeLetter=letter;
+    createAlphabet();
+    renderVerbs();
+}
+
+function renderVerbs() {
+    let search=document.getElementById('verbSearch').value.toLowerCase();
+
+    let filtered=verbs.filter(v=>{
+        let matchesLetter=activeLetter==='ALL'||
+            v[0].toUpperCase().startsWith(activeLetter);
+        let matchesSearch=v.join(' ').toLowerCase().includes(search);
+        return matchesLetter&&matchesSearch;
+    });
+
+    document.getElementById('verbTable').innerHTML=filtered.map(v=>{
+        let done=learned.includes(v[0]);
+
+        return `<tr>
+            <td><b>${v[0]}</b></td>
+            <td>${v[1]}</td>
+            <td>${v[2]}</td>
+            <td>${v[3]}</td>
+            <td><button class="secondary-btn"
+                onclick="toggleLearned('${v[0]}')">
+                ${done?'✓ Learned':'+ Learn'}
+            </button></td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('verbTotal').textContent=
+        filtered.length+' verbs found.';
+}
+
+function toggleLearned(word) {
+    if(learned.includes(word)) {
+        learned=learned.filter(v=>v!==word);
+    } else {
+        learned.push(word);
+    }
+    saveProgress();
+    renderVerbs();
+}
+
+
+/* DAILY TEN */
+
+function getDailyVerbs() {
+    let day=Math.floor(Date.now()/86400000);
+    let start=(day*10)%verbs.length;
+    return Array.from({length:10},(_,i)=>verbs[(start+i)%verbs.length]);
+}
+
+function renderDaily() {
+    let today=getDailyVerbs();
+
+    document.getElementById('dailyTable').innerHTML=today.map(v=>{
+        let done=!!dailyDone[v[0]];
+
+        return `<tr>
+            <td>${v[0]}</td>
+            <td>${v[1]}</td>
+            <td>${v[2]}</td>
+            <td>${v[3]}</td>
+            <td><input type="checkbox" ${done?'checked':''}
+                onchange="markDaily('${v[0]}',this.checked)"></td>
+        </tr>`;
+    }).join('');
+}
+
+function markDaily(word,checked) {
+    dailyDone[word]=checked;
+    if(checked&&!learned.includes(word)) learned.push(word);
+    if(!checked) learned=learned.filter(v=>v!==word);
+    saveProgress();
+    renderDaily();
+}
+
+function resetDaily() {
+    getDailyVerbs().forEach(v=>delete dailyDone[v[0]]);
+    saveProgress();
+    renderDaily();
+}
+
+function dailyQuiz() {
+    let v=getDailyVerbs();
+    let random=v[Math.floor(Math.random()*v.length)];
+
+    let answer=prompt(
+        `What is the V3 form of "${random[0]}"?\n\nEnter your answer:`
+    );
+
+    if(answer===null) return;
+
+    if(answer.trim().toLowerCase()===random[2].toLowerCase()) {
+        alert('Correct! Excellent work.');
+    } else {
+        alert('Correct answer: '+random[2]+
+        '\nTelugu meaning: '+random[3]);
+    }
+
+    sessions++;
+    saveProgress();
+}
+
+
+/* SPEAKING QUESTIONS */
+
+const questions=[
+    "Tell me about yourself.",
+    "What did you do yesterday?",
+    "What are your future goals?",
+    "Describe your hometown.",
+    "What makes you happy?",
+    "What do you do in your free time?",
+    "Describe your best friend.",
+    "What is your biggest achievement?",
+    "Why is communication important?",
+    "What would you like to improve about yourself?",
+    "Describe a memorable day in your life.",
+    "What are your strengths and weaknesses?",
+    "How do you handle difficult situations?",
+    "What is your opinion about social media?",
+    "Where do you see yourself in five years?"
+];
+
+let qIndex=0;
+
+function nextQuestion() {
+    qIndex=(qIndex+1)%questions.length;
+    document.getElementById('speakingQuestion').textContent=questions[qIndex];
+    document.getElementById('speakingAnswer').value='';
+    document.getElementById('speakingResult').innerHTML='';
+}
+
+function checkSpeaking() {
+    let answer=document.getElementById('speakingAnswer').value.trim();
+
+    if(!answer) {
+        alert('Please enter or speak your answer first.');
+        return;
+    }
+
+    let words=answer.split(/\s+/).filter(Boolean).length;
+
+    document.getElementById('speakingResult').innerHTML=`
+        <div class="result success">
+            <b>Practice feedback</b><br><br>
+            Words used: ${words}<br>
+            ${words<10?
+                'Try to explain your thoughts with more details.':
+                'Good effort! Try adding examples and connecting your ideas.'}
+            <br><br>
+            Remember: This is a basic practice check, not an AI grammar evaluation.
+        </div>`;
+
+    sessions++;
+    saveProgress();
+}
+
+
+/* CONVERSATION PRACTICE */
+
+const situations={
+    friends:[
+        ["Your friend asks: How was your day?",
+         "My day was good. I completed some work and spent time relaxing."],
+        ["Your friend asks: What are you doing this weekend?",
+         "I haven't made any plans yet. I might go out with my friends."],
+        ["Someone says: You look happy today. Why?",
+         "Thank you! I'm just feeling positive and enjoying the day."]
+    ],
+    office:[
+        ["Your colleague asks: Could you help me with this task?",
+         "Of course. Tell me what you need help with."],
+        ["Your manager asks: Is the work completed?",
+         "I'm almost done. I'll finish it and update you shortly."],
+        ["Someone asks: How was your first day at work?",
+         "It was a good experience. I learned a lot and met new people."]
+    ],
+    interview:[
+        ["Interviewer asks: Tell me about yourself.",
+         "I'm a motivated graduate who enjoys learning new skills. I am interested in improving my communication and professional abilities."],
+        ["Interviewer asks: What are your strengths?",
+         "I'm adaptable, responsible and willing to learn. I also enjoy working with others."],
+        ["Interviewer asks: Why should we hire you?",
+         "I'm eager to contribute, learn quickly and take responsibility for my work."]
+    ],
+    shopping:[
+        ["Shopkeeper asks: How can I help you?",
+         "I'm looking for something comfortable and suitable for everyday use."],
+        ["Shopkeeper asks: Would you like another colour?",
+         "Yes, could you please show me the available colours?"],
+        ["Shopkeeper asks: Anything else?",
+         "No, thank you. That's all for today."]
+    ],
+    phone:[
+        ["Someone asks: Am I speaking to the right person?",
+         "Yes, this is the right person. May I know who's calling?"],
+        ["Someone asks: Can I call you later?",
+         "Sure, that's fine. Please call whenever you're available."],
+        ["Someone says: Sorry, I couldn't hear you.",
+         "No problem. Let me repeat what I said."]
+    ],
+    relationship:[
+        ["Someone asks: Are you upset with me?",
+         "I'm not upset. I just need a little time to think about things."],
+        ["Someone asks: What makes you feel appreciated?",
+         "I feel appreciated when someone listens to me and understands my feelings."],
+        ["Someone asks: Can we talk about this?",
+         "Of course. I think it's important for us to understand each other."]
+    ]
+};
+
+let conversationIndex=0;
+
+function changeSituation() {
+    conversationIndex=0;
+    showConversation();
+}
+
+function showConversation() {
+    let key=document.getElementById('situation').value;
+    let item=situations[key][conversationIndex];
+
+    document.getElementById('conversationQuestion').textContent=item[0];
+    document.getElementById('conversationAnswer').value='';
+    document.getElementById('conversationResult').innerHTML='';
+}
+
+function showConversationHelp() {
+    let key=document.getElementById('situation').value;
+    let item=situations[key][conversationIndex];
+
+    document.getElementById('conversationResult').innerHTML=
+        `<div class="result success">
+            <b>Example natural reply:</b><br>${item[1]}
+            <br><br>Try saying this in your own words.
+        </div>`;
+}
+
+function nextConversation() {
+    let key=document.getElementById('situation').value;
+    conversationIndex=(conversationIndex+1)%situations[key].length;
+    showConversation();
+}
+
+
+/* PRONUNCIATION PARAGRAPHS */
+
+const paragraphs={
+beginner:[
+["The Power of Confidence",
+"Confidence does not mean that we never make mistakes. It means that we continue trying even when things are difficult. Every small effort helps us become better. When we speak regularly, our thoughts become clearer and our words come more naturally."],
+["A Better Tomorrow",
+"Every morning is a new opportunity to improve ourselves. We should learn from yesterday, focus on today and prepare for tomorrow. Progress may be slow, but consistent practice helps us achieve meaningful results."]
+],
+advanced:[
+["The Art of Communication",
+"Effective communication requires patience, clarity and understanding. Expressing complicated thoughts in simple language is an important skill. A confident speaker listens carefully, chooses appropriate words and responds thoughtfully instead of speaking without consideration."],
+["The Importance of Consistency",
+"Consistency creates remarkable improvements over time. Developing a valuable skill requires concentration, determination and continuous effort. Although occasional difficulties may interrupt our progress, persistence helps us overcome challenges and achieve our objectives."],
+["The Journey of Self Development",
+"Personal development involves recognising our weaknesses, strengthening our abilities and exploring new opportunities. Instead of avoiding unfamiliar situations, we should approach them with curiosity, courage and a willingness to learn."]
+],
+challenge:[
+["The Challenging Conversation",
+"Particularly complicated conversations require considerable concentration. Thoughtful communication, accurate pronunciation and appropriate expressions contribute significantly to successful interactions. Practising challenging sentences gradually strengthens speaking confidence."],
+["Advanced Pronunciation Challenge",
+"She sells beautiful seashells beside the shimmering seashore. Six slippery snails slowly slid across the smooth stone surface. Precise pronunciation, especially of similar consonant sounds, requires patience and repeated practice."],
+["Professional Expression",
+"Strategic communication, sophisticated vocabulary and extraordinary organisational capabilities contribute to professional excellence. Nevertheless, genuine communication depends not merely on complicated terminology but on conveying meaningful information clearly and confidently."],
+["The Difficult Sounds Challenge",
+"Truly rural communities rarely receive regular railway services. Freshly fried fish and freshly frozen fruit require different preparation techniques. These phrases challenge the tongue to move accurately between similar sounds."]
+]
+};
+
+let pIndex=0;
+
+function loadParagraph() {
+    pIndex=0;
+    showParagraph();
+}
+
+function showParagraph() {
+    let level=document.getElementById('difficulty').value;
+    let p=paragraphs[level][pIndex];
+
+    document.getElementById('paragraphLevel').textContent=level.toUpperCase();
+    document.getElementById('paragraphNumber').textContent=
+        'Paragraph '+(pIndex+1)+' / '+paragraphs[level].length;
+    document.getElementById('paragraphTitle').textContent=p[0];
+    document.getElementById('paragraphText').textContent=p[1];
+}
+
+function nextParagraph() {
+    let level=document.getElementById('difficulty').value;
+    pIndex=(pIndex+1)%paragraphs[level].length;
+    showParagraph();
+}
+
+function speakParagraph() {
+    let text=document.getElementById('paragraphText').textContent;
+    speakText(text);
+    readings++;
+    saveProgress();
+}
+
+
+/* STOP TEXT-TO-SPEECH AUDIO */
+
+function stopAudio() {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+/* TEXT TO SPEECH */
+
+function speakText(text) {
+    if(!('speechSynthesis' in window)) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    let utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang='en-US';
+    utterance.rate=0.85;
+    utterance.pitch=1;
+
+    speechSynthesis.speak(utterance);
+}
+
+function readArticle() {
+    let text=document.querySelector('#reading .card p').textContent;
+    speakText(text);
+    readings++;
+    saveProgress();
+}
+
+
+/* SPEECH RECOGNITION */
+
+function startSpeech(target) {
+    const SpeechRecognition=
+        window.SpeechRecognition||window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition) {
+        alert('Speech recognition is not supported in this browser. Try Chrome with microphone permission.');
+        return;
+    }
+
+    let recognition=new SpeechRecognition();
+    recognition.lang='en-US';
+    recognition.interimResults=false;
+    recognition.continuous=false;
+
+    if(target==='dummy') {
+        recognition.onresult=e=>{
+            let text=e.results[0][0].transcript;
+            alert('Your spoken reading:\n\n'+text);
+            sessions++;
+            saveProgress();
+        };
+    } else {
+        let input=document.getElementById(target);
+
+        recognition.onresult=e=>{
+            input.value+=(input.value?' ':'')+e.results[0][0].transcript;
+        };
+    }
+
+    recognition.onerror=()=>{
+        alert('Microphone issue. Please check microphone permission and try again.');
+    };
+
+    recognition.start();
+}
+
+
+/* GRAMMAR BASIC CHECK */
+
+function checkGrammar() {
+    let sentence=document.getElementById('grammarInput').value.trim();
+
+    if(!sentence) {
+        alert('Please enter a sentence.');
+        return;
+    }
+
+    let result='Your sentence has been submitted for practice.';
+
+    if(/\bi go yesterday\b/i.test(sentence)) {
+        result='Try: I went yesterday. Use the past form for a completed past action.';
+    } else if(/\bhe go\b/i.test(sentence)) {
+        result='Try: He goes. Add -s or -es with he, she and it in the simple present.';
+    } else if(/\bi am agree\b/i.test(sentence)) {
+        result='Try: I agree. "Agree" does not need "am".';
+    } else if(/\bdid went\b/i.test(sentence)) {
+        result='Try: Did you go? Use the base verb after did.';
+    } else if(!/[.!?]$/.test(sentence)) {
+        result='Remember to finish your sentence with suitable punctuation.';
+    } else {
+        result='Good attempt! Read the sentence aloud and check its tense and word order. This basic checker cannot detect every grammar mistake.';
+    }
+
+    document.getElementById('grammarResult').innerHTML=
+        `<div class="result success">${result}</div>`;
+
+    sessions++;
+    saveProgress();
+}
+
+
+/* READING QUIZ */
+
+function readingQuiz() {
+    let answer=prompt(
+        'What is the main message of the article?\n\n'+
+        '1. Never make mistakes.\n'+
+        '2. Consistent practice helps us improve.\n'+
+        '3. Compare ourselves with others.\n\n'+
+        'Enter 1, 2 or 3:'
+    );
+
+    if(answer===null) return;
+
+    if(answer.trim()==='2') {
+        alert('Correct! Consistent practice helps us improve.');
+    } else {
+        alert('Try again. The correct answer is 2.');
+    }
+
+    readings++;
+    saveProgress();
+}
+
+
+/* INITIALIZE */
+
+createAlphabet();
+renderVerbs();
+renderDaily();
+showParagraph();
+showConversation();
+updateDashboard();
+
+</script>
+
+</body>
+</html>
